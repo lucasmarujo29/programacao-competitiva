@@ -1,3 +1,5 @@
+//Weird Algorithm
+//aceito
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -9,16 +11,6 @@ using namespace std;
 #define vi vector<int>
 #define vll vector<ll>
 #define vvi vector<vector<int>>
-#define pb push_back
-#define eb emplace_back
-#define mp make_pair
-#define ff first
-#define ss second
-#define all(x) (x).begin(), (x).end()
-#define rall(x) (x).rbegin(), (x).rend()
-#define sz(x) (int)(x).size()
-#define rep(i, a, b) for (int i = (a); i < (b); i++)
-#define per(i, a, b) for (int i = (b) - 1; i >= (a); i--)
 #define endl '\n'
 
 const int INF = 1e9;
@@ -27,6 +19,22 @@ const int MOD = 1e9 + 7;
 // const int MOD = 998244353;
 
 void solve() {
+    ll n = 1;
+    cin >> n;
+    cout << n;
+    while (n!=1){
+        cout << " ";
+        if (n % 2 == 1)
+        {
+            n*=3;
+            n++;
+        }
+        else
+        {
+            n/=2;
+        }
+        cout << n;
+    }
 
 }
 
@@ -35,10 +43,9 @@ int main() {
     cin.tie(NULL);
 
     int t = 1;
-    cin >> t;
+    //cin >> t;
     while (t--) {
         solve();
     }
-
     return 0;
 }
