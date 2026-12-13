@@ -6,31 +6,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 PLATAFORMAS = [
-    ("Codeforces", "codeforces", "1F8ACB", "codeforces"),
-    ("CSES", "cses", "2E7D32", "cses"),
-    ("Neps Academy", "neps_academy", "E65100", "neps"),
+    # (nome, pasta, meta de exercícios)
+    ("Codeforces", "codeforces", 100),
+    ("CSES", "cses", 300),
 ]
-META = 100  # meta de exercícios por plataforma (ajuste como quiser)
 BARRA = 20
 
-def barra(n, meta=META):
+def barra(n, meta):
     cheio = min(BARRA, round(n / meta * BARRA))
     return "█" * cheio + "░" * (BARRA - cheio) + f" {min(100, n * 100 // meta)}%"
 
 def gerar():
-    contagens = [(nome, len(list((ROOT / pasta).rglob("*.cpp"))), cor, pasta)
-                 for nome, pasta, cor, _ in PLATAFORMAS]
+    contagens = [(nome, len(list((ROOT / pasta).rglob("*.cpp"))), pasta, meta)
+                 for nome, pasta, meta in PLATAFORMAS]
     total = sum(c for _, c, _, _ in contagens)
     linhas = [
         f'![Total](https://img.shields.io/badge/exerc%C3%ADcios_resolvidos-{total}-brightgreen?style=for-the-badge)',
         "![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)",
         "",
-        "| Plataforma | Resolvidos | Progresso (meta: %d) |" % META,
-        "|---|:---:|---|",
+        "| Plataforma | Resolvidos | Meta | Progresso |",
+        "|---|:---:|:---:|---|",
     ]
-    for nome, c, _, pasta in contagens:
-        linhas.append(f"| [{nome}](./{pasta}) | **{c}** | `{barra(c)}` |")
-    linhas.append(f"| **Total** | **{total}** | |")
+    for nome, c, pasta, meta in contagens:
+        linhas.append(f"| [{nome}](./{pasta}) | **{c}** | {meta} | `{barra(c, meta)}` |")
+    linhas.append(f"| **Total** | **{total}** | | |")
     return "\n".join(linhas)
 
 readme = ROOT / "README.md"
