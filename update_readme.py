@@ -1,4 +1,4 @@
-"""Conta as soluções (.cpp) de cada plataforma e atualiza o README.md.
+"""Conta as soluções (.cpp) de cada plataforma em done/ e atualiza o README.md.
 Uso: python update_readme.py
 """
 import re
@@ -17,7 +17,7 @@ def barra(n, meta):
     return "█" * cheio + "░" * (BARRA - cheio) + f" {min(100, n * 100 // meta)}%"
 
 def gerar():
-    contagens = [(nome, len(list((ROOT / pasta).rglob("*.cpp"))), pasta, meta)
+    contagens = [(nome, len(list((ROOT / "done" / pasta).rglob("*.cpp"))), pasta, meta)
                  for nome, pasta, meta in PLATAFORMAS]
     total = sum(c for _, c, _, _ in contagens)
     linhas = [
@@ -28,7 +28,7 @@ def gerar():
         "|---|:---:|:---:|---|",
     ]
     for nome, c, pasta, meta in contagens:
-        linhas.append(f"| [{nome}](./{pasta}) | **{c}** | {meta} | `{barra(c, meta)}` |")
+        linhas.append(f"| [{nome}](./done/{pasta}) | **{c}** | {meta} | `{barra(c, meta)}` |")
     linhas.append(f"| **Total** | **{total}** | | |")
     return "\n".join(linhas)
 

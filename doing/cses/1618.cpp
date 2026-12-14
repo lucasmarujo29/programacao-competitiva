@@ -17,9 +17,22 @@ const int MOD = 1e9 + 7;
 // const int MOD = 998244353;
 
 void solve() {
-    ll n;
+    ll n, count2=0, count5=0;
     cin >> n;
-    
+    for (ll i = 0; i < n; i++)
+    {
+        ll iaux = i;
+        while(iaux % 2 == 0){
+            iaux = iaux % 2;
+            count2++;
+        }
+        while(iaux % 5 == 0){
+            iaux = iaux % 5;
+            count5++;
+        }
+    }
+    ll count = min(count2,count5);
+    cout << count;
 }
 
 int main() {
